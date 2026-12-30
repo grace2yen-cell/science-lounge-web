@@ -4,6 +4,8 @@
 
 레이아웃은 반려동물 커뮤니티 [비마이펫 라운지](https://bemypet.kr/lounge)를 참고했습니다.
 
+**[데모 사이트 보기](https://grace2yen-cell.github.io/science-lounge-web/)**
+
 ![메인 화면: 게시글 목록과 분야 필터](screenshots/main.png)
 
 ## 실행 방법
