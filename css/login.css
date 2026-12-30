@@ -1,0 +1,102 @@
+.login-btn{
+  background-color: #007bff;  /* 로그인 버튼의 배경색을 파란색(#007bff)으로 설정 */
+  color: white;  /* 로그인 버튼 텍스트 색상을 흰색으로 설정 */
+}
+
+main {
+  display: flex;  /* flexbox 레이아웃을 사용하여 자식 요소들을 정렬 */
+  justify-content: center;  /* 수평 중앙 정렬 */
+  align-items: center;  /* 수직 중앙 정렬 */
+  min-height: calc(100vh - 70px);  /* 화면 높이를 100vh에서 헤더 높이(70px)를 뺀 크기로 설정하여 페이지의 높이를 맞춤 */
+  padding: 2rem;  /* 내부 여백을 2rem으로 설정 */
+  background-color: #f5f5f5;  /* 배경색을 연한 회색(#f5f5f5)으로 설정 */
+}
+
+.login-container {
+  background-color: white;  /* 로그인 컨테이너 배경색을 흰색으로 설정 */
+  padding: 2.5rem;  /* 내부 여백을 2.5rem으로 설정 */
+  border-radius: 10px;  /* 모서리를 둥글게 처리, 반지름 10px */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);  /* 그림자 효과를 주어 카드처럼 입체감을 줌 */
+  width: 100%;  /* 로그인 컨테이너의 너비를 100%로 설정 */
+  max-width: 450px;  /* 로그인 컨테이너의 최대 너비를 450px로 설정 */
+}
+
+.social-login {
+  display: flex;  /* flexbox를 사용하여 버튼들을 수직으로 정렬 */
+  flex-direction: column;  /* 아이템들을 세로 방향으로 배치 */
+  gap: 12px;  /* 각 버튼 사이에 12px의 간격을 두기 */
+}
+
+.social-btn {
+  display: flex;  /* flexbox를 사용하여 버튼 안의 내용(이미지, 텍스트)을 정렬 */
+  align-items: center;  /* 세로 중앙 정렬 */
+  justify-content: center;  /* 수평 중앙 정렬 */
+  padding: 1rem;  /* 내부 여백을 1rem으로 설정 */
+  border-radius: 5px;  /* 버튼 모서리를 둥글게 처리, 반지름 5px */
+  border: none;  /* 버튼의 테두리를 제거 */
+  cursor: pointer;  /* 버튼에 마우스를 올렸을 때 포인터(손 모양) 커서를 표시 */
+  font-size: 16px;  /* 글꼴 크기를 16px로 설정 */
+  width: 100%;  /* 버튼 너비를 100%로 설정하여 부모 요소에 맞게 확장 */
+}
+
+.social-btn img {
+  width: 24px;  /* 버튼 내 이미지의 너비를 24px로 설정 */
+  height: 24px;  /* 버튼 내 이미지의 높이를 24px로 설정 */
+  margin-right: 8px;  /* 이미지와 텍스트 사이에 8px 간격을 추가 */
+}
+
+.naver-btn {
+  background-color: #03C75A;  /* 네이버 로그인 버튼의 배경색을 네이버 브랜드 색상으로 설정 */
+  color: white;  /* 버튼 텍스트 색상을 흰색으로 설정 */
+}
+
+.facebook-btn {
+  background-color: #1877F2;  /* 페이스북 로그인 버튼의 배경색을 페이스북 브랜드 색상으로 설정 */
+  color: white;  /* 버튼 텍스트 색상을 흰색으로 설정 */
+}
+
+.google-btn {
+  background-color: white;  /* 구글 로그인 버튼의 배경색을 흰색으로 설정 */
+  color: #333;  /* 버튼 텍스트 색상을 어두운 회색(#333)으로 설정 */
+  border: 1px solid #ddd;  /* 구글 버튼에 연한 회색 테두리를 추가 */
+}
+
+.apple-btn {
+  background-color: black;  /* 애플 로그인 버튼의 배경색을 검은색으로 설정 */
+  color: white;  /* 버튼 텍스트 색상을 흰색으로 설정 */
+}
+
+.email-btn {
+  background-color: #f5f5f5;  /* 이메일 로그인 버튼의 배경색을 연한 회색(#f5f5f5)으로 설정 */
+  color: #333;  /* 버튼 텍스트 색상을 어두운 회색(#333)으로 설정 */
+  border: 1px solid #ddd;  /* 버튼에 연한 회색 테두리를 추가 */
+}
+
+.bottom-links {
+  display: flex;  /* flexbox를 사용하여 하단 링크들을 수평으로 정렬 */
+  justify-content: center;  /* 링크들을 수평 중앙 정렬 */
+  gap: 1.5rem;  /* 링크들 사이에 1.5rem 간격을 추가 */
+  margin-top: 1.5rem;  /* 상단 여백을 1.5rem으로 설정 */
+}
+
+.bottom-links a {
+  color: #666;  /* 링크 텍스트 색상을 회색(#666)으로 설정 */
+  text-decoration: none;  /* 링크 텍스트의 밑줄을 제거 */
+  font-size: 14px;  /* 링크 텍스트의 글꼴 크기를 14px로 설정 */
+  position: relative;  /* 링크에 가상 요소를 추가할 수 있도록 position 속성을 relative로 설정 */
+}
+
+.bottom-links a:hover {
+  color: #007bff;  /* 링크에 마우스를 올렸을 때 텍스트 색상을 파란색(#007bff)으로 변경 */
+}
+
+.bottom-links a:first-child::after {
+  content: "";  /* 링크의 마지막 자식 요소에 가상 요소(:after)를 추가 */
+  position: absolute;  /* 가상 요소를 절대 위치로 설정 */
+  right: -0.8rem;  /* 오른쪽에 -0.8rem만큼 띄움 */
+  top: 50%;  /* 세로 중앙 정렬 */
+  transform: translateY(-50%);  /* 정확한 중앙 위치를 맞추기 위해 세로로 이동 */
+  height: 12px;  /* 가상 요소의 높이를 12px로 설정 */
+  width: 1px;  /* 가상 요소의 너비를 1px로 설정 (세로로 가는 선) */
+  background-color: #ddd;  /* 가상 요소의 색상을 연한 회색(#ddd)으로 설정 */
+}

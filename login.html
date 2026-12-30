@@ -1,0 +1,51 @@
+<!--### 로그인 페이지(헤더에서 로그인 클릭 시)
+- 비마이펫 스타일의 로그인 페이지 참고
+- 소셜 로그인 버튼 (네이버, 페이스북, 구글, 애플 / 화면만 구현)
+- 회원가입/마이페이지 미구현-->
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- 반응형 디자인을 위한 뷰포트 설정 -->
+    <title>Science Community - 로그인</title>  <!-- 브라우저 탭에 표시될 페이지 제목 -->
+    <link rel="stylesheet" href="css/header.css">  <!-- 헤더 스타일을 적용하는 CSS 파일 -->
+    <link rel="stylesheet" href="css/login.css">  <!-- 로그인 페이지 스타일을 적용하는 CSS 파일 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">  <!-- FontAwesome 아이콘을 사용하는 외부 라이브러리 연결 -->
+    <script src="header.js" defer></script>  <!-- 헤더 자바스크립트 파일 -->
+</head>
+<body>
+    <header></header>  <!-- 상단의 헤더 영역 (내용은 header javascript로 동적 생성) -->
+
+    <main> <!-- 메인 콘텐츠 영역 시작 -->
+        <div class="login-container">  <!-- 로그인 관련 모든 요소를 담을 컨테이너 -->
+            <div class="social-login">  <!-- 소셜 로그인 버튼들을 담을 영역 -->
+                <button class="social-btn naver-btn">  <!-- 네이버 소셜 로그인 버튼 -->
+                    <img src="img/네이버로고.png" alt="네이버">  <!-- 네이버 로고 이미지 -->
+                    <span>네이버로 로그인</span>  <!-- 버튼에 표시될 텍스트 -->
+                </button>
+                <button class="social-btn facebook-btn">  <!-- 페이스북 소셜 로그인 버튼 -->
+                    <img src="img/페이스북로고.png" alt="페이스북">  <!-- 페이스북 로고 이미지 -->
+                    <span>페이스북으로 로그인</span>  <!-- 버튼에 표시될 텍스트 -->
+                </button>
+                <button class="social-btn google-btn">  <!-- 구글 소셜 로그인 버튼 -->
+                    <img src="img/구글로고.png" alt="구글">  <!-- 구글 로고 이미지 -->
+                    <span>구글로 로그인</span>  <!-- 버튼에 표시될 텍스트 -->
+                </button>
+                <button class="social-btn apple-btn">  <!-- 애플 소셜 로그인 버튼 -->
+                    <img src="img/애플로고.png" alt="애플">  <!-- 애플 로고 이미지 -->
+                    <span>Apple로 로그인</span>  <!-- 버튼에 표시될 텍스트 -->
+                </button>
+                <button class="social-btn email-btn">  <!-- 이메일 로그인 버튼 -->
+                    <span>이메일로 로그인</span>  <!-- 버튼에 표시될 텍스트 -->
+                </button>
+            </div>
+
+            <div class="bottom-links">  <!-- 하단에 위치한 링크들 (비밀번호 찾기, 회원가입 등) -->
+                <a href="#">비밀번호 찾기</a>  <!-- 비밀번호 찾기 링크 (실제 링크는 #으로 표시) -->
+                <a href="#">회원가입</a>  <!-- 회원가입 링크 (실제 링크는 #으로 표시) -->
+            </div>
+        </div>
+    </main>
+</body>
+</html>

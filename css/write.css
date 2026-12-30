@@ -1,0 +1,347 @@
+/* 기본 body 스타일 */
+body {
+  /* 시스템 기본 글꼴을 사용하고 다양한 대체 글꼴을 지정 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+  /* 배경색을 연한 회색으로 설정 */
+  background-color: #f5f5f5;
+}
+
+/* 글쓰기 버튼 스타일 */
+.write-btn {
+  /* 버튼의 배경색을 파란색으로 설정 */
+  background-color: #007bff;
+
+  /* 버튼 텍스트 색을 흰색으로 설정 */
+  color: white;
+}
+
+/* 글쓰기 폼을 감싸는 컨테이너 스타일 */
+.write-container {
+  /* 최대 너비를 800px로 제한하고, 양쪽 마진을 2rem으로 설정하여 중앙 정렬 */
+  max-width: 800px;
+  margin: 2rem auto;
+
+  /* 내부 여백을 2rem으로 설정 */
+  padding: 2rem;
+
+  /* 배경색을 흰색으로 설정 */
+  background-color: white;
+
+  /* 테두리 반경을 10px로 설정하여 둥근 모서리 만들기 */
+  border-radius: 10px;
+
+  /* 가벼운 그림자 효과를 주어 입체감을 추가 */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 글쓰기 폼의 제목 스타일 */
+.write-container h2 {
+  /* 아래쪽 마진을 2rem으로 설정하여 제목과 다른 요소들 간의 간격 확보 */
+  margin-bottom: 2rem;
+
+  /* 텍스트 색을 짙은 회색으로 설정 */
+  color: #333;
+}
+
+/* 카테고리 선택 영역의 스타일 (게시판과 분야 선택 부분) */
+.category-section {
+  /* 두 개의 컬럼으로 구성된 그리드 레이아웃을 사용 */
+  display: grid;
+
+  /* 그리드 컬럼 크기를 1:2 비율로 설정 (왼쪽 열은 1fr, 오른쪽 열은 2fr 크기) */
+  grid-template-columns: 1fr 2fr;
+
+  /* 열 사이의 간격을 1rem으로 설정 */
+  gap: 1rem;
+
+  /* 아래쪽 마진을 1.5rem으로 설정 */
+  margin-bottom: 1.5rem;
+}
+
+/* 선택 상자를 감싸는 div의 스타일 */
+.select-wrapper {
+  /* 수직으로 정렬된 항목들을 Flexbox로 설정 */
+  display: flex;
+  flex-direction: column;
+
+  /* 항목들 간의 간격을 0.5rem으로 설정 */
+  gap: 0.5rem;
+}
+
+/* 대분류와 소분류 선택 박스를 감싸는 스타일 */
+.field-select {
+  /* 수평으로 정렬된 항목들을 Flexbox로 설정 */
+  display: flex;
+
+  /* 항목들 간의 간격을 1rem으로 설정 */
+  gap: 1rem;
+}
+
+/* 대분류와 소분류 select 요소의 스타일 */
+.field-select select {
+  /* 각 select 요소가 남은 공간을 고르게 차지하도록 flex-grow 설정 */
+  flex: 1;
+}
+
+/* 라벨 스타일 */
+label {
+  /* 라벨의 글꼴 두께를 500으로 설정하여 다소 굵은 글씨로 설정 */
+  font-weight: 500;
+
+  /* 텍스트 색을 짙은 회색으로 설정 */
+  color: #333;
+}
+
+/* 필수 입력 항목을 표시하는 빨간색 스타일 */
+.required {
+  /* 필수 항목 표시 색상: 빨간색 */
+  color: red;
+
+  /* 필수 항목 표시와 레이블 간의 간격을 0.2rem으로 설정 */
+  margin-left: 0.2rem;
+
+  /* 필수 항목 표시와 레이블 간의 세로 간격을 0.5rem으로 설정 */
+  margin-bottom: 0.5rem;
+}
+
+/* 모든 입력 필드 (select, input, textarea)에 대한 기본 스타일 */
+select, input, textarea {
+  /* 내부 여백을 0.8rem으로 설정 */
+  padding: 0.8rem;
+
+  /* 테두리를 1px 회색(#ddd) 실선으로 설정 */
+  border: 1px solid #ddd;
+
+  /* 입력 필드의 모서리를 둥글게 5px로 설정 */
+  border-radius: 5px;
+
+  /* 글꼴 크기를 1rem으로 설정 */
+  font-size: 1rem;
+}
+
+/* select 요소에 대한 커서 스타일 설정 */
+select {
+  /* select 요소에서 커서를 'pointer'로 변경 (사용자가 클릭할 수 있음을 나타냄) */
+  cursor: pointer;
+}
+
+/* 폼의 각 섹션 스타일 */
+.form-section {
+  /* 아래쪽 마진을 1.5rem으로 설정하여 각 폼 항목 간의 간격을 설정 */
+  margin-bottom: 1.5rem;
+
+  /* 수직으로 정렬된 항목들을 Flexbox로 배치 */
+  display: flex;
+  flex-direction: column;
+
+  /* 라벨과 입력 필드 사이의 간격을 0.5rem으로 설정 */
+  gap: 0.5rem;
+}
+
+/* 폼 라벨 스타일 */
+.form-label {
+  /* 라벨의 글꼴 두께를 500으로 설정 */
+  font-weight: 500;
+
+  /* 라벨 텍스트 색상을 어두운 회색(#333)으로 설정 */
+  color: #333;
+}
+
+/* 입력 필드 (input, textarea) 스타일 */
+.form-section input,
+.form-section textarea {
+  /* 입력 필드의 너비를 100%로 설정하여 가로로 꽉 차게 함 */
+  width: 100%;
+}
+
+/* textarea에 대한 추가 스타일 */
+.form-section textarea {
+  /* textarea의 높이를 300px로 설정 */
+  height: 300px;
+
+  /* 다른 입력 필드와 같은 글꼴을 사용하도록 설정 */
+  font-family: inherit;
+
+  /* 텍스트 영역 크기를 수직 방향으로만 조정할 수 있도록 설정 */
+  resize: vertical;
+}
+
+/* 이미지 업로드 박스 스타일 */
+.upload-box {
+  /* 수직 정렬된 항목들을 Flexbox로 배치 */
+  display: flex;
+  flex-direction: column;
+
+  /* 항목들을 중앙 정렬 */
+  align-items: center;
+  justify-content: center;
+
+  /* 내부 여백을 2rem으로 설정 */
+  padding: 2rem;
+
+  /* 점선 테두리로 설정 */
+  border: 2px dashed #ddd;
+
+  /* 모서리를 둥글게 5px로 설정 */
+  border-radius: 5px;
+
+  /* 커서를 클릭할 수 있는 'pointer'로 설정 */
+  cursor: pointer;
+
+  /* 업로드 박스 상단에 0.5rem의 여백 추가 */
+  margin-top: 0.5rem;
+}
+
+/* 업로드 박스에 마우스를 올렸을 때의 스타일 */
+.upload-box:hover {
+  /* 마우스 오버 시 테두리 색상을 파란색(#007bff)으로 변경 */
+  border-color: #007bff;
+}
+
+/* 업로드 박스에 파일을 드래그 중일 때의 스타일 */
+.upload-box.dragover {
+  /* 드래그 중일 때 테두리 색상과 배경색 변경 */
+  border-color: #007bff;
+  background-color: rgba(0, 162, 255, 0.1);  /* 배경색을 약간 투명한 파란색으로 설정 */
+}
+
+/* 업로드 박스 내의 아이콘 스타일 */
+.upload-box i {
+  /* 아이콘 크기를 2rem으로 설정 */
+  font-size: 2rem;
+
+  /* 아이콘 색상 설정 (회색) */
+  color: #666;
+
+  /* 아이콘과 텍스트 간의 여백을 1rem으로 설정 */
+  margin-bottom: 1rem;
+}
+
+/* 업로드된 이미지 리스트 스타일 */
+.upload-list {
+  /* 그리드 레이아웃으로 설정하여 자동으로 이미지 크기를 조정 */
+  display: grid;
+
+  /* 최소 150px 너비를 가진 컬럼으로, 자동으로 열 수를 조정 */
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+
+  /* 그리드 항목들 간의 간격을 1rem으로 설정 */
+  gap: 1rem;
+
+  /* 리스트 상단에 1rem의 여백 추가 */
+  margin-top: 1rem;
+}
+
+/* 업로드된 이미지 항목 스타일 */
+.upload-item {
+  /* 정사각형 비율을 유지하도록 설정 */
+  position: relative;
+  aspect-ratio: 1;
+}
+
+/* 업로드된 이미지의 스타일 */
+.upload-item img {
+  /* 이미지의 크기를 100%로 설정하여 항목에 맞게 조정 */
+  width: 100%;
+  height: 100%;
+
+  /* 이미지를 비율에 맞게 잘라서 채우기 (object-fit) */
+  object-fit: cover;
+
+  /* 이미지 모서리를 둥글게 5px로 설정 */
+  border-radius: 5px;
+}
+
+/* 업로드된 이미지 항목의 삭제 버튼 스타일 */
+.upload-item button {
+  /* 버튼을 항목의 오른쪽 상단에 배치 */
+  position: absolute;
+  top: 5px;
+  right: 5px;
+
+  /* 배경색을 반투명 검정색으로 설정 */
+  background: rgba(0, 0, 0, 0.5);
+
+  /* 버튼 텍스트 색상 설정 (흰색) */
+  color: white;
+
+  /* 버튼의 테두리를 없애고, 원형으로 설정 */
+  border: none;
+  border-radius: 50%;
+
+  /* 버튼 크기를 24px로 설정 */
+  width: 24px;
+  height: 24px;
+
+  /* 버튼 클릭 가능하도록 커서 스타일 설정 */
+  cursor: pointer;
+}
+
+/* 업로드 정보 텍스트 스타일 */
+.upload-info {
+  /* 업로드 리스트 하단에 여백을 0.5rem으로 설정 */
+  margin-top: 0.5rem;
+
+  /* 텍스트 크기를 0.9rem으로 설정 */
+  font-size: 0.9rem;
+
+  /* 텍스트 색상을 회색(#666)으로 설정 */
+  color: #666;
+}
+
+/* 버튼 섹션 스타일 */
+.button-section {
+  /* 버튼들을 수평으로 배치하고 오른쪽 정렬 */
+  display: flex;
+  justify-content: flex-end;
+
+  /* 버튼들 사이의 간격을 1rem으로 설정 */
+  gap: 1rem;
+}
+
+/* 취소 버튼과 제출 버튼 공통 스타일 */
+.cancel-btn, .submit-btn {
+  /* 버튼 내부 여백을 0.8rem 위아래, 2rem 좌우로 설정 */
+  padding: 0.8rem 2rem;
+
+  /* 버튼 테두리를 없애고, 모서리를 둥글게 설정 */
+  border: none;
+  border-radius: 5px;
+
+  /* 클릭 가능하도록 커서 스타일 설정 */
+  cursor: pointer;
+
+  /* 버튼 텍스트를 굵게 설정 */
+  font-weight: bold;
+}
+
+/* 취소 버튼 스타일 */
+.cancel-btn {
+  /* 배경색을 연한 회색(#f5f5f5)으로 설정 */
+  background-color: #f5f5f5;
+
+  /* 텍스트 색상을 회색(#666)으로 설정 */
+  color: #666;
+}
+
+/* 제출 버튼 스타일 */
+.submit-btn {
+  /* 배경색을 연한 파란색(#3496ff)으로 설정 */
+  background-color: #3496ff;
+
+  /* 텍스트 색상을 어두운 회색(#333)으로 설정 */
+  color: #333;
+}
+
+/* 취소 버튼에 마우스를 올렸을 때의 스타일 */
+.cancel-btn:hover {
+  /* 배경색을 더 연한 회색(#eee)으로 변경 */
+  background-color: #eee;
+}
+
+/* 제출 버튼에 마우스를 올렸을 때의 스타일 */
+.submit-btn:hover {
+  /* 배경색을 파란색(#007bff)으로 변경 */
+  background-color: #007bff;
+}

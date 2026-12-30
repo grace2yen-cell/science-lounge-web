@@ -1,0 +1,226 @@
+<!--### 글쓰기 페이지(헤더에서 글쓰기 버튼 클릭 시)
+- 비마이펫 스타일의 글쓰기 페이지 참고
+- 게시판 및 카테고리 선택 기능
+- 글 작성 기능-->
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 반응형 디자인을 위한 뷰포트 설정 -->
+    <title>글쓰기 - Science Community</title> <!-- 브라우저 탭에 표시될 제목 설정 -->
+    <link rel="stylesheet" href="css/header.css"> <!-- header.css 파일을 연결 (헤더 스타일) -->
+    <link rel="stylesheet" href="css/write.css"> <!-- 글쓰기 페이지 전용 스타일을 연결 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- FontAwesome 아이콘을 사용하기 위한 링크 -->
+    <script src="header.js" defer></script> <!-- 헤더 자바스크립트 파일 -->
+</head>
+<body>
+    <header></header> <!-- 상단의 헤더 영역 (내용은 header javascript로 동적 생성) -->
+
+    <main class="write-container"> <!-- 메인 컨텐츠 영역, 글쓰기 관련 콘텐츠를 포함 -->
+        <h2><i class="fas fa-pen"></i>&nbsp;&nbsp;글쓰기</h2> <!-- 글쓰기 제목, 아이콘을 포함 -->
+        <form id="writeForm"> <!-- 글쓰기 폼 시작 -->
+            <div class="category-section"> <!-- 카테고리 선택 영역 -->
+                <div class="select-wrapper"> <!-- 게시판 선택 섹션 -->
+                    <label>게시판 선택 <span class="required">*</span></label> <!-- '게시판 선택' 라벨, 필수 항목 표시 -->
+                    <select id="postType" required> <!-- 게시판 유형을 선택하는 드롭다운 -->
+                        <option value="">선택해주세요</option> <!-- 기본 선택 옵션 -->
+                        <option value="lounge">라운지</option> <!-- 라운지 게시판 옵션 -->
+                        <option value="qna">Q&A</option> <!-- Q&A 게시판 옵션 -->
+                        <option value="meeting">모임</option> <!-- 모임 게시판 옵션 -->
+                    </select>
+                </div>
+
+                <div class="select-wrapper"> <!-- 분야 선택 섹션 -->
+                    <label>분야 선택 <span class="required">*</span></label> <!-- '분야 선택' 라벨, 필수 항목 표시 -->
+                    <div class="field-select"> <!-- 분야 선택을 위한 두 개의 드롭다운 -->
+                        <select id="mainField" required> <!-- 대분류 선택 드롭다운 -->
+                            <option value="">대분류 선택</option> <!-- 기본 선택 옵션 -->
+                            <option value="natural">자연과학</option> <!-- 자연과학 대분류 -->
+                            <option value="engineering">공학</option> <!-- 공학 대분류 -->
+                            <option value="other">기타</option> <!-- 기타 대분류 -->
+                        </select>
+                        <select id="subField" required disabled> <!-- 소분류 선택 드롭다운 (기본적으로 비활성화 상태) -->
+                            <option value="">소분류 선택</option> <!-- 기본 선택 옵션 -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section"> <!-- 제목 입력 섹션 -->
+                <label class="form-label">제목 <span class="required">*</span></label> <!-- '제목' 라벨, 필수 항목 표시 -->
+                <input type="text" id="title" placeholder="제목을 입력해주세요" required> <!-- 제목 입력 필드 -->
+            </div>
+
+            <div class="form-section"> <!-- 내용 입력 섹션 -->
+                <label class="form-label">내용 <span class="required">*</span></label> <!-- '내용' 라벨, 필수 항목 표시 -->
+                <textarea id="content" placeholder="5자 이상의 글 내용을 입력해주세요" required></textarea> <!-- 내용 입력 텍스트박스 -->
+            </div>
+
+            <div class="form-section"> <!-- 사진 첨부 섹션 -->
+                <label>사진 첨부</label> <!-- '사진 첨부' 라벨 -->
+                <div class="upload-box" id="uploadBox"> <!-- 파일 업로드 박스 -->
+                    <i class="fas fa-camera"></i> <!-- 카메라 아이콘 -->
+                    <p>이미지를 드래그하거나 클릭하여 업로드</p> <!-- 업로드 안내 텍스트 -->
+                    <input type="file" id="fileInput" multiple accept="image/*" hidden> <!-- 파일 입력 필드, 이미지 파일만 허용 (숨겨짐) -->
+                </div>
+                <div class="upload-list" id="uploadList"></div> <!-- 업로드된 파일을 표시할 영역 -->
+                <p class="upload-info">사진은 개당 20MB 이하, 최대 10장까지 첨부할 수 있습니다.</p> <!-- 업로드 용량 및 제한 안내 -->
+            </div>
+
+            <div class="button-section"> <!-- 버튼 섹션 -->
+                <button type="button" class="cancel-btn">취소</button> <!-- '취소' 버튼 -->
+                <button type="submit" class="submit-btn">글 등록</button> <!-- '글 등록' 버튼 -->
+            </div>
+        </form>
+    </main>
+
+    <script>
+        // 다양한 분야와 소분류를 정의한 객체
+        const fieldOptions = {
+            natural: {
+                name: '자연과학', // 자연과학 대분류
+                subFields: ['물리학', '생물학', '지구과학', '천문학', '화학'] // 자연과학 소분류
+            },
+            engineering: {
+                name: '공학', // 공학 대분류
+                subFields: ['건축학', '토목·도시공학', '화학공학', '컴퓨터공학', '기계공학'] // 공학 소분류
+            },
+            other: {
+                name: '기타', // 기타 대분류
+                subFields: ['기타'] // 기타 소분류
+            }
+        };
+
+        // 게시판 선택 변경 시, 내용 텍스트 영역의 placeholder를 변경하는 이벤트 리스너
+        document.getElementById('postType').addEventListener('change', function() {
+            const contentTextarea = document.getElementById('content');
+            if (this.value === 'meeting') { // '모임' 게시판 선택 시
+                contentTextarea.placeholder =
+                    "※ 모임 정보를 반드시 포함해 주세요:\n" +
+                    "- 모집 인원: (예: 5명)\n" +
+                    "- 지역: (예: 서울 강남구)\n" +
+                    "- 상세 내용: (5자 이상의 글 내용을 입력해주세요)";
+            } else {
+                contentTextarea.placeholder = "5자 이상의 글 내용을 입력해주세요"; // 다른 게시판 선택 시 기본 placeholder
+            }
+        });
+
+        // 대분류 선택 변경 시, 소분류 선택을 갱신하는 이벤트 리스너
+        document.getElementById('mainField').addEventListener('change', function() {
+            const subFieldSelect = document.getElementById('subField');
+            const selectedMain = this.value;
+
+            if (selectedMain) { // 대분류가 선택되었을 때
+                subFieldSelect.disabled = false; // 소분류 드롭다운 활성화
+                subFieldSelect.innerHTML = '<option value="">소분류 선택</option>' + // 소분류 옵션 초기화
+                    fieldOptions[selectedMain].subFields.map(field =>
+                        `<option value="${field}">${field}</option>` // 소분류 목록을 동적으로 추가
+                    ).join('');
+            } else {
+                subFieldSelect.disabled = true; // 대분류가 선택되지 않으면 소분류 드롭다운 비활성화
+                subFieldSelect.innerHTML = '<option value="">소분류 선택</option>';
+            }
+        });
+
+        // 파일 업로드 관련 DOM 요소들
+        const uploadBox = document.getElementById('uploadBox'); // 파일 업로드 박스
+        const fileInput = document.getElementById('fileInput'); // 파일 입력 필드
+        const uploadList = document.getElementById('uploadList'); // 업로드된 파일 리스트
+        let uploadedFiles = []; // 업로드된 파일들을 저장할 배열
+
+        // 업로드 박스를 클릭하면 파일 입력 필드를 클릭하는 효과
+        uploadBox.addEventListener('click', () => fileInput.click());
+
+        // 드래그 이벤트 처리 (파일을 업로드 박스 위로 드래그 시)
+        uploadBox.addEventListener('dragover', (e) => {
+            e.preventDefault(); // 기본 동작을 방지
+            uploadBox.classList.add('dragover'); // 드래그오버 상태일 때 스타일 추가
+        });
+
+        // 드래그가 끝나면 드래그오버 상태를 제거
+        uploadBox.addEventListener('dragleave', () => {
+            uploadBox.classList.remove('dragover');
+        });
+
+        // 파일이 업로드 박스에 드롭되었을 때 처리
+        uploadBox.addEventListener('drop', (e) => {
+            e.preventDefault(); // 기본 동작을 방지
+            uploadBox.classList.remove('dragover'); // 드래그오버 상태 제거
+            handleFiles(e.dataTransfer.files); // 드롭된 파일 처리
+        });
+
+        // 파일 입력 필드에서 파일이 선택되었을 때 처리
+        fileInput.addEventListener('change', () => {
+            handleFiles(fileInput.files); // 선택된 파일 처리
+        });
+
+        // 파일 처리 함수
+        function handleFiles(files) {
+            const remainingSlots = 10 - uploadedFiles.length; // 남은 업로드 슬롯 수 계산
+            const filesToAdd = Array.from(files).slice(0, remainingSlots); // 업로드 가능한 파일만 추출
+
+            filesToAdd.forEach(file => {
+                if (file.type.startsWith('image/')) { // 이미지 파일만 처리
+                    if (file.size <= 20 * 1024 * 1024) { // 파일 크기가 20MB 이하일 때만 처리
+                        uploadedFiles.push(file); // 파일 배열에 추가
+                        displayFile(file); // 파일 미리보기 표시
+                    } else {
+                        alert('파일 크기는 20MB를 초과할 수 없습니다.'); // 크기 제한 초과 시 경고
+                    }
+                }
+            });
+
+            if (uploadedFiles.length >= 10) { // 최대 업로드 개수 10장 제한
+                uploadBox.style.display = 'none'; // 더 이상 파일을 업로드할 수 없도록 업로드 박스를 숨김
+            }
+        }
+
+        // 파일을 화면에 미리보기로 표시하는 함수
+        function displayFile(file) {
+            const reader = new FileReader(); // FileReader 객체 생성
+            reader.onload = (e) => { // 파일을 읽은 후 실행되는 콜백
+                const div = document.createElement('div'); // 업로드된 파일을 표시할 div 생성
+                div.className = 'upload-item'; // 클래스 설정
+                div.innerHTML = `
+                    <img src="${e.target.result}" alt="업로드 이미지"> <!-- 미리보기 이미지 -->
+                    <button type="button" onclick="removeFile(this)">
+                        <i class="fas fa-times"></i> <!-- 삭제 아이콘 버튼 -->
+                    </button>
+                `;
+                uploadList.appendChild(div); // 업로드 리스트에 추가
+            };
+            reader.readAsDataURL(file); // 파일을 Data URL로 읽기
+        }
+
+        // 파일 삭제 함수
+        function removeFile(button) {
+            const item = button.parentElement; // 삭제된 파일의 부모 div 요소
+            const index = Array.from(uploadList.children).indexOf(item); // 해당 파일의 인덱스 찾기
+            uploadedFiles.splice(index, 1); // 배열에서 해당 파일 삭제
+            item.remove(); // 화면에서 해당 파일 항목 삭제
+            uploadBox.style.display = 'flex'; // 업로드 박스를 다시 표시
+        }
+
+        // 폼 제출 시 처리 함수
+        document.getElementById('writeForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // 폼 기본 제출 동작 방지
+            console.log({ // 콘솔에 폼 데이터 출력
+                postType: document.getElementById('postType').value, // 게시판 유형
+                mainField: document.getElementById('mainField').value, // 대분류
+                subField: document.getElementById('subField').value, // 소분류
+                title: document.getElementById('title').value, // 제목
+                content: document.getElementById('content').value, // 내용
+                files: uploadedFiles // 업로드된 파일들
+            });
+        });
+
+        // 취소 버튼 클릭 시 확인 후 페이지 이동
+        document.querySelector('.cancel-btn').addEventListener('click', () => {
+            if (confirm('작성을 취소하시겠습니까?')) { // 취소 확인 메시지
+                window.location.href = 'index.html'; // 메인 페이지로 이동
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* 모든 요소에 대해 마진, 패딩을 0으로 설정하고, box-sizing을 border-box로 설정하여 테두리와 패딩을 요소 크기에 포함시킴 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* body 요소 스타일 설정: 글꼴, 배경색을 설정 */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;  /* 다양한 시스템 글꼴 설정 */
+  background-color: #f5f5f5;  /* 배경색을 연한 회색으로 설정 */
+}
+
+/* 내비게이션 바 스타일 설정 */
+.navbar {
+  display: flex;  /* 플렉스 박스로 설정하여 내부 요소들을 수평으로 배치 */
+  justify-content: space-between;  /* 왼쪽과 오른쪽의 요소들 간격을 최대로 벌림 */
+  align-items: center;  /* 세로 방향으로 중앙 정렬 */
+  padding: 1rem 2rem;  /* 내비게이션 바의 위아래, 좌우 여백을 설정 */
+  background-color: white;  /* 배경색을 흰색으로 설정 */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);  /* 내비게이션 바에 그림자 추가 */
+}
+
+/* 로고 스타일 설정 */
+.logo {
+  text-decoration-line: none;  /* 링크의 밑줄 제거 */
+  font-size: 1.5rem;  /* 글꼴 크기를 1.5배로 설정 */
+  font-weight: bold;  /* 글꼴 두께를 두껍게 설정 */
+  color: #333;  /* 글꼴 색상을 어두운 회색으로 설정 */
+}
+
+/* 로고 아이콘과 글자 사이에 간격을 추가 */
+.logo i {
+  margin-right: 0.5rem;  /* 아이콘과 텍스트 사이에 0.5rem 간격을 추가 */
+}
+
+/* 내비게이션 항목들을 담고 있는 div 스타일 설정 */
+.nav-items {
+  display: flex;  /* 플렉스 박스로 설정하여 항목들을 수평으로 배치 */
+  align-items: center;  /* 세로 방향으로 중앙 정렬 */
+  gap: 1.5rem;  /* 항목들 간의 간격을 1.5rem으로 설정 */
+}
+
+/* 개별 내비게이션 항목의 스타일 설정 */
+.nav-item {
+  text-decoration: none;  /* 링크의 밑줄 제거 */
+  color: #333;  /* 글꼴 색상 어두운 회색 */
+  font-weight: 500;  /* 글꼴 두께를 중간으로 설정 */
+  padding: 0.5rem 1rem;  /* 항목의 위아래 여백은 0.5rem, 좌우 여백은 1rem으로 설정 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;  /* 다양한 시스템 글꼴 사용 */
+}
+
+/* 활성화된 내비게이션 항목의 스타일 설정 */
+.nav-item.active {
+  color: #007bff;  /* 활성화된 항목의 글꼴 색상을 파란색(#007bff)으로 설정 */
+  border-bottom: 2px solid #007bff;  /* 활성화된 항목 아래에 파란색 2px 선 추가 */
+}
+
+/* 로그인 버튼과 글쓰기 버튼의 공통 스타일 설정 */
+.login-btn, .write-btn {
+  display: inline-flex;  /* 버튼을 inline-flex로 설정하여 텍스트와 아이콘을 수평으로 배치 */
+  align-items: center;  /* 세로 방향으로 중앙 정렬 */
+  justify-content: center;  /* 수평 방향으로 중앙 정렬 */
+  padding: 0.5rem 1rem;  /* 버튼의 위아래 여백은 0.5rem, 좌우 여백은 1rem으로 설정 */
+  border-radius: 20px;  /* 버튼의 테두리 둥글게 설정 */
+  font-weight: bold;  /* 글꼴 두께를 두껍게 설정 */
+  cursor: pointer;  /* 마우스 커서가 버튼 위에 있을 때 손 모양으로 변경 */
+  transition: all 0.3s ease;  /* 버튼의 상태 변화에 부드러운 전환 효과 추가 */
+  min-width: 90px;  /* 버튼의 최소 너비를 90px로 설정 */
+  height: 36px;  /* 버튼의 높이를 36px로 설정 */
+  border: 2px solid #007bff;  /* 버튼 테두리를 파란색으로 설정 */
+  color: #007bff;  /* 버튼 글자 색상을 파란색으로 설정 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;  /* 다양한 시스템 글꼴 사용 */
+}
+
+/* 로그인 버튼과 글쓰기 버튼에 마우스를 올렸을 때 활성화된 상태 스타일 */
+.login-btn:hover, .write-btn:hover,
+.login-btn.active, .write-btn.active {
+  background-color: #007bff;  /* 버튼 배경색을 파란색으로 설정 */
+  color: white;  /* 버튼 텍스트 색상을 흰색으로 설정 */
+}
